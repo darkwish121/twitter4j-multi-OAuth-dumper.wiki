@@ -1,8 +1,8 @@
 Welcome to the twitter4j-multi-OAuth-dumper wiki!
 
-	          ## Friends/Followers IDs Single Job (database involve)
+## Friends/Followers IDs Single Job (database involve)
 
-	### Followers IDs	
+### Followers IDs	
 
 **Twitter Endpoint:** "/followers/ids"
 
@@ -11,10 +11,10 @@ Welcome to the twitter4j-multi-OAuth-dumper wiki!
 **Table Field:** targeteduser
 
 
-** input:**  Insert screen_names in Database' above mentioned table or provide single screen_name or twitter user id via commandline.
+**input:**  Insert screen_names in Database' above mentioned table or provide single screen_name or twitter user id via commandline.
 output: In output directory single file will be create for per targeted user containing per line JSON of Max 5000 Ids. 
 
-### 2 Parameters are required plus one optional parameter to launch a Job.
+2 Parameters are required plus one optional parameter to launch a Job.
 
 **First:** String 'OUTPUT: /output/path/'
 
@@ -33,8 +33,9 @@ output: In output directory single file will be create for per targeted user con
 
 **Table Field:** targeteduser
 
-** input:**  Insert screen_names in Database' above mentioned table or provide single screen_name or twitter id via commandline.
-** output:**  In output directory single file will be create for per targeted user containing per line JSON of Max 5000 Ids. 
+**input:**  Insert screen_names in Database' above mentioned table or provide single screen_name or twitter id via commandline.
+
+**output:**  In output directory single file will be create for per targeted user containing per line JSON of Max 5000 Ids. 
 
 2 Parameters are required plus one optional parameter to launch a Job.
 
@@ -47,7 +48,7 @@ output: In output directory single file will be create for per targeted user con
 <code>nohup java -cp twitter4j-multi-oauth-dumper.jar friendsandfollowers.DBFriendsIDs /path/to/output/directory/ 15000 &</code>
 
 
-		### Follwers IDs Threader ( Multi Jobs no database require)
+### Follwers IDs Threader ( Multi Jobs no database require)
 
 **Twitter Endpoint:** "/followers/ids"
 
@@ -56,6 +57,7 @@ output: In output directory single file will be create for per targeted user con
 **output:** In output directory single file will be create for per targeted user containing per line JSON of Max 5000 Ids. 
 
 4 Parameters are required plus one optional parameter to launch a Job.
+
 **First:** String 'INPUT: /path/to/files/'
 
 **Second:** String 'OUTPUT: /output/path/'
@@ -69,7 +71,7 @@ output: In output directory single file will be create for per targeted user con
 <code>nohup java -cp twitter4j-multi-oauth-dumper.jar friendsandfollowers.FilesThreaderFollowersIDs /path/to/input/directory/ /path/to/output/directory/ 2 3 15000 &</code>
 
 
-		### Friends IDs Threader ( Multi Jobs no database require )
+### Friends IDs Threader ( Multi Jobs no database require )
 
 **Twitter Endpoint:** "/friends/ids"
 
@@ -78,15 +80,16 @@ output: In output directory single file will be create for per targeted user con
 **output:** In output directory single file will be create for per targeted user containing per line JSON of Max 5000 Ids. 
 
 4 Parameters are required plus one optional parameter to launch a Job.
-** First:**  String 'INPUT: /path/to/files/'
 
-** Second:**  String 'OUTPUT: /output/path/'
+**First:**  String 'INPUT: /path/to/files/'
 
-** Third:**  (int) Total Number Of Jobs
+**Second:**  String 'OUTPUT: /output/path/'
 
-** Fourth:**  (int) Number of seconds to pause
+**Third:**  (int) Total Number Of Jobs
 
-** Fifth (optional):**  (int) Number of ids to fetch. Provide number which increment by 5000 eg (5000, 10000, 15000) or -1 to fetch all ids.
+**Fourth:**  (int) Number of seconds to pause
+
+**Fifth (optional):**  (int) Number of ids to fetch. Provide number which increment by 5000 eg (5000, 10000, 15000) or -1 to fetch all ids.
 
 
 <code>nohup java -cp twitter4j-multi-oauth-dumper.jar friendsandfollowers.FilesThreaderFriendsIDs /path/to/input/directory/ /path/to/output/directory/ 2 3 15000 &</code>
@@ -152,6 +155,7 @@ If 3rd argument not provided then provide Twitter users through database.
 
 
 4 Parameters are required to launch a Job.
+
 **First:** String 'OUTPUT_PATH'
 
 **Second:** (int) Total Number Of Jobs
@@ -165,7 +169,7 @@ If 3rd argument not provided then provide Twitter users through database.
 <code>nohup java -cp twitter4j-multi-oauth-dumper.jar timeline.DBThreader /path/to/output/directory/ 2 3 400 &</code>
 
 
-			### Tweets Threder Files
+### Tweets Threder Files
 
 **Twitter Endpoint:** "/statuses/user_timeline"
 
@@ -197,8 +201,7 @@ If number of files increase then 30,000 a new folder will create (pool-1-thread-
 **Size of 3200 tweets:** ~9 MB * 30000 in per folder = ~263 GB
 
 
-
-			### search term by providing OAuth in CMD
+### search term by providing OAuth in CMD
 
 Max 5000 tweets will fetch against provided term.
 
@@ -215,6 +218,6 @@ Max 5000 tweets will fetch against provided term.
 <code>nohup java -cp twitter4j-multi-oauth-dumper.jar timeline.CmdSearchTerm consumer_key consumer_secret user_token user_secret output_path screen_name/user_id_str number_of_tweets_to_fetch_max_3200 &<code>
 
 
-			### Stream Sample
+### Stream Sample
 
 <code>nohup java -cp twitter4j-multi-oauth.jar stream.Sample /path/to/output/directory/  &<code>
