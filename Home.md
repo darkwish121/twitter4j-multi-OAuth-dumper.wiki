@@ -1,4 +1,4 @@
-Welcome to the twitter4j-multi-OAuth-dumper wiki!
+Welcome to the twitter4j multi OAuth dumper wiki!
 
 ## Friends/Followers IDs Single Job (database involve)
 
