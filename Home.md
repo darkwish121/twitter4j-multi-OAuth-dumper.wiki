@@ -5,11 +5,8 @@ Welcome to the twitter4j-multi-OAuth-dumper wiki!
 ### Followers IDs	
 
 **Twitter Endpoint:** "/followers/ids"
-
 **Table Name:** followers_parent
-
 **Table Field:** targeteduser
-
 
 **input:**  Insert screen_names in Database' above mentioned table or provide single screen_name or twitter user id via commandline.
 output: In output directory single file will be create for per targeted user containing per line JSON of Max 5000 Ids. 
@@ -25,7 +22,7 @@ output: In output directory single file will be create for per targeted user con
 <code>nohup java -cp twitter4j-multi-oauth-dumper.jar friendsandfollowers.DBFollowersIDs /path/to/output/directory/ 15000 &</code>
 
 
-	### Friends ids
+### Friends ids
 
 **Twitter Endpoint:** "/friends/ids"
 
@@ -95,7 +92,7 @@ output: In output directory single file will be create for per targeted user con
 <code>nohup java -cp twitter4j-multi-oauth-dumper.jar friendsandfollowers.FilesThreaderFriendsIDs /path/to/input/directory/ /path/to/output/directory/ 2 3 15000 &</code>
 
 
-		### Profiles Threader ( Multi jobs no database require )
+### Profiles Threader ( Multi jobs no database require )
 
 
 **Twitter Endpoint:** "/users/lookup"
@@ -117,7 +114,7 @@ output: In output directory single file will be create for per targeted user con
 
 <code>nohup java -cp twitter4j-multi-oauth-dumper.jar profiles.FilesThreader /path/to/input/directory/ /path/to/output/directory/ 2 3 &</code>
 
-		### Tweets Single Job (database involve)
+### Tweets Single Job (database involve)
 
 **Twitter Endpoint:** "/statuses/user_timeline"
 
@@ -141,7 +138,7 @@ If 3rd argument not provided then provide Twitter users through database.
 <code>nohup java -cp twitter4j-multi-oauth-dumper.jar timeline.DBNonThreader /path/to/output/directory/ 3200 screen_name/user_id_str &</code>
 
 			
-			### Tweets Threader (database involve)
+### Tweets Threader (database involve)
 
 **Twitter Endpoint:** "/statuses/user_timeline"
 
@@ -210,7 +207,7 @@ Max 5000 tweets will fetch against provided term.
 <code>nohup java -cp twitter4j-multi-oauth-dumper.jar timeline.CmdSearchTerm consumer_key consumer_secret user_token user_secret output_path term &<code>
 
 
-			### Get single user timeline by providing OAuth in CMD
+### Get single user timeline by providing OAuth in CMD
 
 
 **output:** In output directory single file will be create for targeted user containing per line JSON of 1 tweet. 
